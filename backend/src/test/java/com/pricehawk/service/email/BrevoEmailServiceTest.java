@@ -104,10 +104,53 @@ class BrevoEmailServiceTest {
         assertThat(recipients).hasSize(1);
         assertThat(recipients.get(0).get("email")).isEqualTo("buyer@gmail.com");
 
-        assertThat((String) body.get("subject")).contains("HP 15 Laptop").contains("71850.00");
-        assertThat((String) body.get("htmlContent")).contains("HP 15 Laptop").contains("71850.00");
+        assertThat((String) body.get("subject"))
+                .contains("HP 15 Laptop")
+                .contains("71,850")
+                .contains("6% off");
+        assertThat((String) body.get("htmlContent"))
+                .contains("HP 15 Laptop")
+                .contains("71,850")
+                .contains("76,769")
+                .contains("View Deal on Amazon")
+                .doesNotContain("-webkit-background-clip:text");
 
-        // Verify fallback is never invoked when Brevo key is configured
+        // Verify fallback is never invoked when Brevo key is configured and succeeds
         verify(fallbackService, never()).sendPriceDropAlert(any(), any(), any(), any(), any());
+    }
+
+    @Test
+    @DisplayName("sendPriceDropAlert - falls back to Resend when Brevo API returns an error")
+    void sendPriceDropAlert_fallsBackToResendOnBrevoFailure() {
+        BrevoEmailService service = new BrevoEmailService(
+                "xkeysib-test-key-12345",
+                "alerts@pricehawk.com",
+                "PriceHawk",
+                restTemplate,
+                fallbackService
+        );
+
+        when(restTemplate.exchange(
+                eq("https://api.brevo.com/v3/smtp/email"),
+                eq(HttpMethod.POST),
+                any(HttpEntity.class),
+                eq(String.class)
+        )).thenThrow(new RuntimeException("403 Forbidden: Unrecognised IP address"));
+
+        service.sendPriceDropAlert(
+                "buyer@gmail.com",
+                "HP 15 Laptop",
+                new BigDecimal("76769.00"),
+                new BigDecimal("71850.00"),
+                "https://amazon.in/dp/hp15"
+        );
+
+        verify(fallbackService, times(1)).sendPriceDropAlert(
+                "buyer@gmail.com",
+                "HP 15 Laptop",
+                new BigDecimal("76769.00"),
+                new BigDecimal("71850.00"),
+                "https://amazon.in/dp/hp15"
+        );
     }
 }

@@ -81,7 +81,16 @@ class ResendEmailServiceTest {
         assertThat(body).isNotNull();
         assertThat(body.get("from")).isEqualTo("PriceHawk <alerts@pricehawk.com>");
         assertThat(body.get("to")).isEqualTo(new String[]{"buyer@example.com"});
-        assertThat((String) body.get("subject")).contains("Apple MacBook Air M2").contains("89999.00");
-        assertThat((String) body.get("html")).contains("Apple MacBook Air M2").contains("89999.00").contains("https://amazon.in/dp/macbook");
+        assertThat((String) body.get("subject"))
+                .contains("Apple MacBook Air M2")
+                .contains("89,999")
+                .contains("10% off");
+        assertThat((String) body.get("html"))
+                .contains("Apple MacBook Air M2")
+                .contains("89,999")
+                .contains("99,999")
+                .contains("https://amazon.in/dp/macbook")
+                .contains("View Deal on Amazon")
+                .doesNotContain("-webkit-background-clip:text");
     }
 }
