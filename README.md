@@ -132,7 +132,7 @@ PriceHawk/
 │   ├── .env.example                     # Environment template
 │   └── dist/                            # Production build artifact
 │
-└── PriceHawk-Extension-v1.1.0.zip       # Pre-packaged, ready-to-load Chrome Extension (v1.1.0)
+└── PriceHawk-Extension-v1.3.0.zip       # Pre-packaged, ready-to-load Chrome Extension (v1.3.0)
 ```
 
 ---
@@ -145,7 +145,7 @@ If you only want to use the **PriceHawk** Chrome extension on your browser:
 
 1. **Download the Extension**:
    - Go to the **[Releases](https://github.com/ronak1743/PriceHawk/releases)** page.
-   - Under the latest release (e.g. `v1.1.0`), download **`PriceHawk-Extension-v1.1.0.zip`** from the **Assets** section.
+   - Under the latest release (e.g. `v1.3.0`), download **`PriceHawk-Extension-v1.3.0.zip`** from the **Assets** section.
 2. **Extract the ZIP**:
    - Extract / unzip the downloaded ZIP file into a folder on your computer (e.g., `Documents/PriceHawk-Extension`).
 3. **Load into Google Chrome**:
@@ -325,8 +325,8 @@ PriceHawk backend includes an enterprise multi-stage [`backend/Dockerfile`](file
    - **Environment Variables**: Add `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `BREVO_API_KEY`.
 2. **Configure Extension for Production**:
    - In `extension/.env`, set `VITE_API_BASE_URL=https://<your-render-service>.onrender.com`.
-   - Run `npm run build && cd dist && zip -r ../../PriceHawk-Extension-v1.1.0.zip ./*`.
-   - Distribute the resulting `PriceHawk-Extension-v1.1.0.zip` to users!
+   - Run `npm run build && cd dist && zip -r ../../PriceHawk-Extension-v1.3.0.zip ./*`.
+   - Distribute the resulting `PriceHawk-Extension-v1.3.0.zip` to users!
 
 ---
 
